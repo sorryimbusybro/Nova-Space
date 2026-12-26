@@ -1,0 +1,6 @@
+{
+  "name": "NovaSpace",
+  "description": "Fast, zero-ad offline workspace, dual-space launcher, private vault, and microG notification hub built for Huawei Nova Y70 and EMUI 12 devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
