@@ -208,22 +208,27 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="clone-modal-title"
     >
       <div
-        className="w-full sm:max-w-lg max-h-[92vh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#1F2023] shadow-2xl"
+        className="w-full sm:max-w-lg max-h-[92vh] flex flex-col overflow-hidden rounded-t-[28px] sm:rounded-3xl bg-[#F6F7F8] dark:bg-[#1E2024] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] px-5 py-4">
+        <div
+          className="sm:hidden mx-auto mt-3 h-1 w-10 rounded-full bg-black/[0.14] dark:bg-white/[0.18]"
+          aria-hidden="true"
+        />
+
+        <div className="flex items-center justify-between px-5 pt-4 pb-3 sm:pt-5">
           <div className="flex items-center gap-2.5">
             <Copy className="h-4.5 w-4.5 text-[#1FB863]" aria-hidden="true" />
             <h2
               id="clone-modal-title"
-              className="font-display text-lg font-semibold text-[#141618] dark:text-[#E8EAED]"
+              className="font-display text-[19px] font-semibold tracking-tight text-[#141618] dark:text-[#F2F3F5]"
             >
               Clone app
             </h2>
@@ -232,28 +237,28 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close clone dialog"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#6B7280] dark:text-[#9CA3AF] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.07] text-[#525761] dark:text-[#A4ABB7] hover:bg-black/[0.09] dark:hover:bg-white/[0.12] transition"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4.5 w-4.5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-          {/* Source Switcher: NovaSpace vs Phone apps */}
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-5 pb-5 space-y-4">
+          {/* Source Switcher */}
           <div
             role="tablist"
             aria-label="Clone source"
-            className="grid grid-cols-2 gap-1 rounded-xl bg-[#F1F3F5] dark:bg-[#2A2C30] p-1"
+            className="grid grid-cols-2 gap-1 rounded-full bg-[#E5E7EB] dark:bg-[#282B31] p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={sourceTab === 'launcher'}
               onClick={() => setSourceTab('launcher')}
-              className={`h-9 rounded-lg text-xs font-semibold transition-colors ${
+              className={`h-9 rounded-full text-[13px] font-semibold transition ${
                 sourceTab === 'launcher'
-                  ? 'bg-white dark:bg-[#1F2023] text-[#141618] dark:text-white shadow-sm'
-                  : 'text-[#5A606B] dark:text-[#9CA3AF]'
+                  ? 'bg-white dark:bg-[#1A1B1E] text-[#141618] dark:text-white shadow-sm'
+                  : 'text-[#525761] dark:text-[#8E95A2]'
               }`}
             >
               Installed here
@@ -270,10 +275,10 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                   setLabel(`${preset.name} 2`);
                 }
               }}
-              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition ${
                 sourceTab === 'phone'
-                  ? 'bg-white dark:bg-[#1F2023] text-[#141618] dark:text-white shadow-sm'
-                  : 'text-[#5A606B] dark:text-[#9CA3AF]'
+                  ? 'bg-white dark:bg-[#1A1B1E] text-[#141618] dark:text-white shadow-sm'
+                  : 'text-[#525761] dark:text-[#8E95A2]'
               }`}
             >
               <Smartphone className="h-3.5 w-3.5" />
@@ -286,7 +291,7 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
             <div className="flex items-center justify-between gap-3">
               <label
                 htmlFor="clone-filter"
-                className="text-xs font-medium text-[#5A606B] dark:text-[#9CA3AF]"
+                className="text-[12.5px] font-medium text-[#646973] dark:text-[#8E95A2]"
               >
                 {sourceTab === 'phone'
                   ? inApk && nativeApps.length > 0
@@ -300,12 +305,12 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
                 placeholder="Filter..."
-                className="h-8 w-36 rounded-full bg-[#F1F3F5] dark:bg-[#2A2C30] px-3 text-xs text-[#141618] dark:text-[#E8EAED] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#1FB863]/50"
+                className="h-8.5 w-36 rounded-full bg-white dark:bg-[#282B31] px-3.5 text-xs text-[#141618] dark:text-[#F2F3F5] placeholder:text-[#737882] focus:outline-none focus:ring-2 focus:ring-[#1FB863]/45"
               />
             </div>
 
             {sourceTab === 'launcher' ? (
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto pr-1">
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-0.5">
                 {visibleCandidates.map((app) => {
                   const selected = app.id === selectedId;
                   return (
@@ -314,14 +319,14 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                       type="button"
                       onClick={() => handlePickLauncherApp(app)}
                       aria-pressed={selected}
-                      className={`relative flex flex-col items-center gap-1.5 rounded-xl p-2.5 border text-center transition-colors ${
+                      className={`relative flex flex-col items-center gap-1.5 rounded-2xl p-2.5 text-center transition ${
                         selected
-                          ? 'border-[#1FB863] bg-[#1FB863]/10'
-                          : 'border-transparent bg-[#F4F5F6] dark:bg-[#282A2E] hover:bg-[#E8EAED] dark:hover:bg-[#31343A]'
+                          ? 'bg-[#1FB863]/14 ring-2 ring-inset ring-[#1FB863]'
+                          : 'bg-white dark:bg-[#282B31] hover:bg-[#ECEEF1] dark:hover:bg-[#31343C]'
                       }`}
                     >
                       {selected && (
-                        <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#1FB863] text-[#0B1610]">
+                        <span className="absolute top-2 right-2 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#1FB863] text-[#07180E]">
                           <Check className="h-2.5 w-2.5 stroke-[3]" />
                         </span>
                       )}
@@ -332,7 +337,7 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                         name={app.name}
                         size="sm"
                       />
-                      <span className="text-[11.5px] font-medium text-[#141618] dark:text-[#E8EAED] line-clamp-1 w-full">
+                      <span className="text-[11.5px] font-medium text-[#141618] dark:text-[#ECEEF1] line-clamp-1 w-full">
                         {app.name}
                       </span>
                     </button>
@@ -340,12 +345,12 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                 })}
               </div>
             ) : loadingPhone ? (
-              <p className="py-8 text-center text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+              <p className="py-8 text-center text-xs text-[#646973] dark:text-[#8E95A2]">
                 Reading apps from phone…
               </p>
             ) : (
               <div className="space-y-2.5">
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-40 overflow-y-auto pr-1">
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-40 overflow-y-auto p-0.5">
                   {phoneItems.map((item) => {
                     const selected = !customPkg.trim() && item.packageName === selectedPkg;
                     return (
@@ -354,14 +359,14 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                         type="button"
                         onClick={() => handlePickPhoneApp(item.name, item.packageName)}
                         aria-pressed={selected}
-                        className={`relative flex flex-col items-center gap-1.5 rounded-xl p-2.5 border text-center transition-colors ${
+                        className={`relative flex flex-col items-center gap-1.5 rounded-2xl p-2.5 text-center transition ${
                           selected
-                            ? 'border-[#1FB863] bg-[#1FB863]/10'
-                            : 'border-transparent bg-[#F4F5F6] dark:bg-[#282A2E] hover:bg-[#E8EAED] dark:hover:bg-[#31343A]'
+                            ? 'bg-[#1FB863]/14 ring-2 ring-inset ring-[#1FB863]'
+                            : 'bg-white dark:bg-[#282B31] hover:bg-[#ECEEF1] dark:hover:bg-[#31343C]'
                         }`}
                       >
                         {selected && (
-                          <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#1FB863] text-[#0B1610]">
+                          <span className="absolute top-2 right-2 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#1FB863] text-[#07180E]">
                             <Check className="h-2.5 w-2.5 stroke-[3]" />
                           </span>
                         )}
@@ -380,7 +385,7 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                             size="sm"
                           />
                         )}
-                        <span className="text-[11.5px] font-medium text-[#141618] dark:text-[#E8EAED] line-clamp-1 w-full">
+                        <span className="text-[11.5px] font-medium text-[#141618] dark:text-[#ECEEF1] line-clamp-1 w-full">
                           {item.name}
                         </span>
                       </button>
@@ -391,9 +396,9 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                 <div>
                   <label
                     htmlFor="custom-pkg-input"
-                    className="block text-[11.5px] text-[#6B7280] dark:text-[#9CA3AF] mb-1"
+                    className="block text-[12px] text-[#646973] dark:text-[#8E95A2] mb-1.5"
                   >
-                    Or type any Android package name
+                    Or enter any Android package name
                   </label>
                   <input
                     id="custom-pkg-input"
@@ -411,8 +416,8 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                         }
                       }
                     }}
-                    placeholder="e.g. com.instagram.android"
-                    className="h-10 w-full rounded-xl border border-black/[0.1] dark:border-white/[0.1] bg-[#F8F9FA] dark:bg-[#282A2E] px-3 font-mono text-xs text-[#141618] dark:text-white focus:border-[#1FB863] focus:outline-none"
+                    placeholder="com.instagram.android"
+                    className="h-10.5 w-full rounded-xl bg-white dark:bg-[#282B31] px-3.5 font-mono text-xs text-[#141618] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1FB863]/45"
                   />
                   {pkgError && (
                     <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#F87171]">{pkgError}</p>
@@ -427,7 +432,7 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
             <div>
               <label
                 htmlFor="clone-modal-label"
-                className="block text-xs font-medium text-[#5A606B] dark:text-[#9CA3AF] mb-1.5"
+                className="block text-[12px] font-medium text-[#646973] dark:text-[#8E95A2] mb-1.5"
               >
                 Clone name
               </label>
@@ -437,13 +442,13 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                 required
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
-                placeholder="e.g. WhatsApp Work"
-                className="h-11 w-full rounded-xl border border-black/[0.1] dark:border-white/[0.1] bg-[#F8F9FA] dark:bg-[#282A2E] px-3.5 text-sm text-[#141618] dark:text-white focus:border-[#1FB863] focus:outline-none"
+                placeholder="WhatsApp Work"
+                className="h-11 w-full rounded-xl bg-white dark:bg-[#282B31] px-3.5 text-sm text-[#141618] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1FB863]/45"
               />
             </div>
 
             <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-[#5A606B] dark:text-[#9CA3AF]">
+              <span className="block text-[12px] font-medium text-[#646973] dark:text-[#8E95A2]">
                 Place in
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -455,16 +460,16 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                       type="button"
                       onClick={() => setSpace(opt.id)}
                       aria-pressed={active}
-                      className={`flex flex-col items-start rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                      className={`flex flex-col items-start rounded-2xl px-3.5 py-2.5 text-left transition ${
                         active
-                          ? 'border-[#1FB863] bg-[#1FB863]/10'
-                          : 'border-black/[0.08] dark:border-white/[0.08] bg-[#F8F9FA] dark:bg-[#282A2E]'
+                          ? 'bg-[#1FB863]/14 ring-2 ring-inset ring-[#1FB863]'
+                          : 'bg-white dark:bg-[#282B31]'
                       }`}
                     >
-                      <span className="text-xs font-semibold text-[#141618] dark:text-white">
+                      <span className="text-[12.5px] font-semibold text-[#141618] dark:text-white">
                         {opt.label}
                       </span>
-                      <span className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] leading-tight mt-0.5">
+                      <span className="text-[11px] text-[#646973] dark:text-[#8E95A2] leading-tight mt-0.5">
                         {opt.hint}
                       </span>
                     </button>
@@ -476,7 +481,7 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
             <div>
               <label
                 htmlFor="clone-modal-note"
-                className="block text-xs font-medium text-[#5A606B] dark:text-[#9CA3AF] mb-1.5"
+                className="block text-[12px] font-medium text-[#646973] dark:text-[#8E95A2] mb-1.5"
               >
                 Account note <span className="font-normal opacity-75">(optional)</span>
               </label>
@@ -485,41 +490,41 @@ export const CloneAppModal: React.FC<CloneAppModalProps> = ({
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="e.g. Second SIM or business login"
-                className="h-11 w-full rounded-xl border border-black/[0.1] dark:border-white/[0.1] bg-[#F8F9FA] dark:bg-[#282A2E] px-3.5 text-sm text-[#141618] dark:text-white focus:border-[#1FB863] focus:outline-none"
+                placeholder="Second SIM or business account"
+                className="h-11 w-full rounded-xl bg-white dark:bg-[#282B31] px-3.5 text-sm text-[#141618] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1FB863]/45"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2 text-[11.5px] leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">
+          <div className="flex items-center justify-between gap-2 text-[11.5px] leading-relaxed text-[#737882] dark:text-[#8E95A2]">
             <span>
               {inApk
                 ? 'Clones directly via Android wrapper.'
-                : 'In browser mode, this adds a dual-space tile. Use EMUI App Twin or the Android APK build for separate native logins.'}
+                : 'In browser mode, this adds a dual-space tile. Use EMUI App Twin or the APK build for separate native logins.'}
             </span>
             {getNativeBridge()?.openAppTwinSettings && (
               <button
                 type="button"
                 onClick={() => getNativeBridge()?.openAppTwinSettings?.()}
-                className="text-[#1FB863] font-medium hover:underline shrink-0"
+                className="text-[#15803D] dark:text-[#34D37B] font-semibold hover:underline shrink-0"
               >
                 App Twin
               </button>
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-1">
+          <div className="flex items-center justify-end gap-2.5 pt-1 pb-safe">
             <button
               type="button"
               onClick={onClose}
-              className="h-11 rounded-xl px-4 text-sm font-medium text-[#5A606B] dark:text-[#9CA3AF] hover:bg-black/[0.05] dark:hover:bg-white/[0.06]"
+              className="h-10.5 rounded-full px-4.5 text-[13.5px] font-medium text-[#525761] dark:text-[#A4ABB7] hover:bg-black/[0.05] dark:hover:bg-white/[0.07]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={!canSubmit}
-              className="h-11 rounded-xl bg-[#1FB863] hover:bg-[#19A357] disabled:opacity-40 px-5 text-sm font-semibold text-[#0B1610] transition-colors"
+              className="h-10.5 rounded-full bg-[#1FB863] hover:bg-[#19A357] disabled:opacity-40 px-5 text-[13.5px] font-semibold text-[#07180E] active:scale-[0.97] transition"
             >
               Create clone
             </button>

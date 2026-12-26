@@ -1,5 +1,15 @@
 import React, { useEffect, useRef } from 'react';
-import { BrushCleaning, Copy, MoreVertical, RefreshCw, Search, ShieldCheck, Store, X } from 'lucide-react';
+import {
+  BrushCleaning,
+  ChevronRight,
+  Copy,
+  MoreVertical,
+  RefreshCw,
+  Search,
+  ShieldCheck,
+  Store,
+  X,
+} from 'lucide-react';
 import type { AppCategory, AppEntry, SortMode } from '../types/space';
 import { getCoreSetupStatus, getNativeBridge } from '../utils/nativeBridge';
 import { filterAndSortApps, getAppLaunchHref, isAndroidUserAgent } from '../utils/spaceLogic';
@@ -94,13 +104,17 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
     categoryFilter !== 'all' || spaceFilter !== 'all' || searchQuery.trim().length > 0;
 
   return (
-    <div className="space-y-5">
-      {/* Rounded search bar */}
+    <div className="space-y-5 sm:space-y-6">
+      {/* Clean single-surface search bar + subtle desktop utility icons */}
       <div className="flex items-center gap-2.5">
         <div className="relative flex-1">
           <label htmlFor="app-search" className="sr-only">
             Search apps
           </label>
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute left-4 top-1/2 h-[17px] w-[17px] -translate-y-1/2 text-[#737882] dark:text-[#8E95A2]"
+          />
           <input
             ref={searchRef}
             id="app-search"
@@ -108,35 +122,30 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search apps"
-            className="h-11 sm:h-12 w-full rounded-full bg-[#E8EAED] dark:bg-[#2A2C30] pl-5 pr-12 text-sm text-[#141618] dark:text-[#F3F4F6] placeholder:text-[#6B7280] dark:placeholder:text-[#8B929E] focus:outline-none focus:ring-2 focus:ring-[#1FB863]/50 transition-colors"
+            className="h-11 sm:h-12 w-full rounded-full bg-white dark:bg-[#24262B] pl-11 pr-10 text-[14.5px] text-[#141618] dark:text-[#F2F3F5] placeholder:text-[#737882] dark:placeholder:text-[#8E95A2] shadow-[0_1px_2px_rgba(17,20,24,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus:outline-none focus:ring-2 focus:ring-[#1FB863]/45 transition"
           />
-          {searchQuery ? (
+          {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#141618] dark:hover:text-white"
+              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-[#646973] dark:text-[#8E95A2] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
             >
               <X className="h-4 w-4" />
             </button>
-          ) : (
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#6B7280] dark:text-[#8B929E]"
-            />
           )}
         </div>
 
         {/* Desktop quick actions */}
-        <div className="hidden md:flex items-center gap-1.5 shrink-0">
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => onOpenClone()}
             aria-label="Clone app"
             title="Clone app"
-            className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[#E8EAED] dark:bg-[#2A2C30] px-4 text-xs font-medium text-[#141618] dark:text-[#E8EAED] hover:text-[#1FB863] transition-colors"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white dark:bg-[#24262B] px-4 text-[13px] font-medium text-[#141618] dark:text-[#ECEEF1] shadow-[0_1px_2px_rgba(17,20,24,0.04)] hover:bg-[#ECEEF1] dark:hover:bg-[#2E3137] active:scale-[0.98] transition"
           >
-            <Copy className="h-3.5 w-3.5" />
+            <Copy className="h-3.5 w-3.5 text-[#1FB863]" />
             <span>Clone</span>
           </button>
           <button
@@ -144,7 +153,7 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
             onClick={onSync}
             aria-label="Refresh app list"
             title="Refresh"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E8EAED] dark:bg-[#2A2C30] text-[#3F444D] dark:text-[#D1D5DB] hover:text-[#1FB863] transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white dark:bg-[#24262B] text-[#3D424B] dark:text-[#C8CDD6] shadow-[0_1px_2px_rgba(17,20,24,0.04)] hover:bg-[#ECEEF1] dark:hover:bg-[#2E3137] active:scale-95 transition"
           >
             <RefreshCw className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`} />
           </button>
@@ -153,104 +162,114 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
             onClick={onCleanCache}
             aria-label="Clean memory cache"
             title="Clean cache"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E8EAED] dark:bg-[#2A2C30] text-[#3F444D] dark:text-[#D1D5DB] hover:text-[#1FB863] transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white dark:bg-[#24262B] text-[#3D424B] dark:text-[#C8CDD6] shadow-[0_1px_2px_rgba(17,20,24,0.04)] hover:bg-[#ECEEF1] dark:hover:bg-[#2E3137] active:scale-95 transition"
           >
             <BrushCleaning className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Subtle required setup prompt until microG, Aurora & EMUI fix are checked off */}
+      {/* Calm native setup row (no harsh wireframe box) */}
       {!setupStatus.complete && (
         <button
           type="button"
           onClick={onOpenSetup}
-          className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#1FB863]/25 bg-[#1FB863]/[0.08] hover:bg-[#1FB863]/[0.12] px-4 py-2.5 text-left transition-colors"
+          className="group flex w-full items-center justify-between gap-3 rounded-2xl bg-white dark:bg-[#24262B] hover:bg-[#FAFAFB] dark:hover:bg-[#2A2D33] px-4 py-3 text-left shadow-[0_1px_2px_rgba(17,20,24,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] active:scale-[0.99] transition"
         >
-          <span className="flex items-center gap-2.5 min-w-0">
-            <ShieldCheck className="h-4 w-4 text-[#1FB863] shrink-0" aria-hidden="true" />
-            <span className="text-xs sm:text-[13px] text-[#141618] dark:text-[#E8EAED] truncate">
-              <strong className="font-semibold">Setup microG &amp; Aurora</strong>
-              <span className="text-[#5A606B] dark:text-[#9CA3AF] tabular-nums"> ({setupStatus.done}/{setupStatus.total})</span>
+          <span className="flex items-center gap-3 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1FB863]/14 text-[#15803D] dark:text-[#34D37B]">
+              <ShieldCheck className="h-[18px] w-[18px]" aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[13.5px] font-semibold text-[#141618] dark:text-[#F2F3F5] truncate">
+                Setup microG &amp; Aurora
+              </span>
+              <span className="block text-[12px] text-[#646973] dark:text-[#8E95A2] tabular-nums">
+                {setupStatus.done} of {setupStatus.total} complete
+              </span>
             </span>
           </span>
-          <span className="text-xs font-semibold text-[#1FB863] shrink-0">Setup</span>
+          <ChevronRight
+            className="h-4.5 w-4.5 shrink-0 text-[#8E95A2] transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </button>
       )}
 
-      {/* Heading & Category Filters */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Heading + refined tactile category chips */}
+      <div className="space-y-3.5">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="font-display text-2xl sm:text-[26px] font-medium tracking-tight text-[#141618] dark:text-[#E8EAED]">
+          <h1 className="font-display text-[24px] sm:text-[26px] font-semibold tracking-tight text-[#141618] dark:text-[#F2F3F5]">
             Installed Apps
           </h1>
           <button
             type="button"
             onClick={() => onOpenClone()}
-            className="md:hidden inline-flex h-8 items-center gap-1.5 rounded-full bg-[#E8EAED] dark:bg-[#2A2C30] px-3 text-xs font-medium text-[#141618] dark:text-[#E8EAED]"
+            className="md:hidden inline-flex h-9 items-center gap-1.5 rounded-full bg-white dark:bg-[#24262B] px-3.5 text-[12.5px] font-medium text-[#141618] dark:text-[#ECEEF1] shadow-[0_1px_2px_rgba(17,20,24,0.04)] active:scale-95 transition"
           >
             <Copy className="h-3.5 w-3.5 text-[#1FB863]" />
             <span>Clone</span>
           </button>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-start gap-0.5 sm:gap-1.5 overflow-x-auto pb-0.5">
-          {CATEGORIES.map((cat) => {
-            const active = categoryFilter === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => onCategoryChange(cat.id)}
-                aria-pressed={active}
-                className={`h-8 rounded-full px-2.5 sm:px-3.5 text-[11.5px] sm:text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-[#1FB863] text-[#0B1610]'
-                    : 'bg-transparent text-[#5A606B] dark:text-[#9CA3AF] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] hover:text-[#141618] dark:hover:text-white'
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
+            {CATEGORIES.map((cat) => {
+              const active = categoryFilter === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => onCategoryChange(cat.id)}
+                  aria-pressed={active}
+                  className={`h-9 rounded-full px-4 text-[13px] font-medium whitespace-nowrap shrink-0 transition active:scale-[0.96] ${
+                    active
+                      ? 'bg-[#141618] text-white dark:bg-[#F2F3F5] dark:text-[#141618] shadow-[0_2px_6px_rgba(0,0,0,0.12)]'
+                      : 'bg-white/85 dark:bg-[#24262B] text-[#525761] dark:text-[#A4ABB7] hover:bg-white dark:hover:bg-[#2C2F35] hover:text-[#141618] dark:hover:text-[#F2F3F5]'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {(spaceFilter !== 'all' || apps.some((a) => a.isClone)) && (
+            <div
+              role="group"
+              aria-label="Space filter"
+              className="inline-flex items-center rounded-full bg-[#E5E7EB] dark:bg-[#24262B] p-1 shrink-0"
+            >
+              {(
+                [
+                  { id: 'all', label: 'All' },
+                  { id: 'personal', label: 'Personal' },
+                  { id: 'work', label: 'Work' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onSpaceChange(opt.id)}
+                  aria-pressed={spaceFilter === opt.id}
+                  className={`h-7 rounded-full px-3 text-[12px] font-medium transition ${
+                    spaceFilter === opt.id
+                      ? 'bg-white dark:bg-[#353840] text-[#141618] dark:text-white shadow-sm'
+                      : 'text-[#525761] dark:text-[#8E95A2]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Space filter appears when clones exist */}
-      {(spaceFilter !== 'all' || apps.some((a) => a.isClone)) && (
-        <div
-          role="group"
-          aria-label="Space filter"
-          className="inline-flex items-center gap-1 rounded-full bg-[#E8EAED] dark:bg-[#2A2C30] p-1"
-        >
-          {(
-            [
-              { id: 'all', label: 'All' },
-              { id: 'personal', label: 'Personal' },
-              { id: 'work', label: 'Work' },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => onSpaceChange(opt.id)}
-              aria-pressed={spaceFilter === opt.id}
-              className={`h-7 rounded-full px-3 text-xs font-medium transition-colors ${
-                spaceFilter === opt.id
-                  ? 'bg-white dark:bg-[#1F2023] text-[#141618] dark:text-white shadow-sm'
-                  : 'text-[#5A606B] dark:text-[#9CA3AF]'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* App Grid — direct <a> links for 0ms instant launch */}
+      {/* App Grid — direct <a> links for instant launch */}
       {visibleApps.length === 0 ? (
-        <div className="rounded-2xl bg-[#E8EAED]/60 dark:bg-[#26282C] px-6 py-12 text-center space-y-4">
-          <p className="text-sm text-[#5A606B] dark:text-[#9CA3AF]">
+        <div className="rounded-3xl bg-white dark:bg-[#24262B] px-6 py-12 text-center space-y-4 shadow-[0_1px_2px_rgba(17,20,24,0.04)]">
+          <p className="text-sm text-[#646973] dark:text-[#8E95A2]">
             No apps match that filter.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -262,7 +281,7 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
                   onSpaceChange('all');
                   onSearchChange('');
                 }}
-                className="h-10 rounded-full bg-white dark:bg-[#32353B] px-5 text-xs font-medium text-[#141618] dark:text-white"
+                className="h-10 rounded-full bg-[#ECEEF1] dark:bg-[#30333A] px-5 text-[13px] font-medium text-[#141618] dark:text-white"
               >
                 Show all
               </button>
@@ -270,7 +289,7 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
             <button
               type="button"
               onClick={onOpenStore}
-              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#1FB863] px-5 text-xs font-semibold text-[#0B1610]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#1FB863] hover:bg-[#19A357] px-5 text-[13px] font-semibold text-[#07180E]"
             >
               <Store className="h-3.5 w-3.5" />
               <span>Browse Store</span>
@@ -278,7 +297,7 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
             <button
               type="button"
               onClick={onOpenAddApp}
-              className="h-10 rounded-full border border-black/[0.1] dark:border-white/[0.12] px-5 text-xs font-medium text-[#141618] dark:text-white"
+              className="h-10 rounded-full bg-[#ECEEF1] dark:bg-[#30333A] px-5 text-[13px] font-medium text-[#141618] dark:text-white"
             >
               Add custom
             </button>
@@ -311,9 +330,9 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
                     onManageApp(app);
                   }}
                   aria-label={`Open ${app.name}`}
-                  className="flex flex-col items-center gap-2 w-full rounded-2xl p-1 transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FB863]"
+                  className="flex flex-col items-center gap-2.5 w-full rounded-2xl p-1 transition-transform duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FB863]"
                 >
-                  <span className="relative flex h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] items-center justify-center rounded-[24px] bg-[#E8EAED] dark:bg-[#282A2E] border border-black/[0.04] dark:border-white/[0.04] shadow-sm transition-colors duration-150 group-hover:bg-[#DFE2E7] dark:group-hover:bg-[#303338]">
+                  <span className="nova-squircle relative flex h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] items-center justify-center rounded-[24px] transition-all duration-150">
                     <BrandAppIcon
                       iconKey={app.iconKey}
                       monogram={app.monogram}
@@ -324,19 +343,19 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
                     {app.isClone && (
                       <span
                         title="Cloned app"
-                        className="absolute -bottom-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1FB863] px-1 text-[10px] font-bold text-[#0B1610] ring-2 ring-[#F4F5F6] dark:ring-[#1F2023]"
+                        className="absolute -bottom-1 -right-1 flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-[#1FB863] px-1 text-[10px] font-bold text-[#07180E] ring-2 ring-[#F2F3F5] dark:ring-[#191A1D]"
                       >
                         II
                       </span>
                     )}
                   </span>
 
-                  <span className="text-[12.5px] sm:text-[13px] font-normal leading-snug text-center text-[#141618] dark:text-[#E8EAED] line-clamp-2 max-w-[104px]">
+                  <span className="text-[12.5px] sm:text-[13px] font-medium leading-tight text-center text-[#1C1E22] dark:text-[#E5E8EC] line-clamp-2 max-w-[100px]">
                     {app.name}
                   </span>
                 </a>
 
-                {/* Manage trigger: subtle icon on touch screens, soft pill on desktop hover */}
+                {/* Subtle manage trigger */}
                 <button
                   type="button"
                   onClick={(e) => {
@@ -345,7 +364,7 @@ export const AppsLauncherView: React.FC<AppsLauncherViewProps> = ({
                   }}
                   aria-label={`Manage ${app.name}`}
                   title={`Manage ${app.name}`}
-                  className="absolute top-0 right-0 sm:right-1.5 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-transparent md:bg-white/90 md:dark:bg-[#35383F]/95 text-[#6B7280]/70 dark:text-[#8B929E]/75 md:text-[#5A606B] md:dark:text-[#D1D5DB] opacity-80 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 md:shadow-sm transition-opacity"
+                  className="absolute top-0 right-0 sm:right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-transparent md:bg-white/95 md:dark:bg-[#32353D] text-[#737882]/70 dark:text-[#8E95A2]/75 md:text-[#525761] md:dark:text-[#D4D8DF] opacity-75 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 md:shadow-sm transition-opacity"
                 >
                   <MoreVertical className="h-3.5 w-3.5" />
                 </button>

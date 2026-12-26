@@ -38,184 +38,192 @@ export const CoreSetupModal: React.FC<CoreSetupModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4"
       onClick={onDismiss}
       role="dialog"
       aria-modal="true"
       aria-labelledby="core-setup-title"
     >
       <div
-        className="w-full sm:max-w-lg max-h-[92vh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#1F2023] shadow-2xl"
+        className="w-full sm:max-w-lg max-h-[92vh] flex flex-col overflow-hidden rounded-t-[28px] sm:rounded-3xl bg-[#F6F7F8] dark:bg-[#1E2024] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-black/[0.06] dark:border-white/[0.06] px-5 py-4">
+        <div
+          className="sm:hidden mx-auto mt-3 h-1 w-10 rounded-full bg-black/[0.14] dark:bg-white/[0.18]"
+          aria-hidden="true"
+        />
+
+        <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-3.5 sm:pt-5">
           <div className="space-y-0.5">
             <h2
               id="core-setup-title"
-              className="font-display text-lg font-semibold text-[#141618] dark:text-[#E8EAED]"
+              className="font-display text-[19px] font-semibold tracking-tight text-[#141618] dark:text-[#F2F3F5]"
             >
-              Required setup for Nova Y70
+              Setup for Nova Y70
             </h2>
-            <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF] tabular-nums">
-              Install these once for fast Google apps &amp; alerts ({status.done}/{status.total} done)
+            <p className="text-[12.5px] text-[#646973] dark:text-[#8E95A2] tabular-nums">
+              Install once for fast apps &amp; alerts · {status.done}/{status.total} done
             </p>
           </div>
           <button
             type="button"
             onClick={onDismiss}
             aria-label="Close setup prompt"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#6B7280] dark:text-[#9CA3AF] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.07] text-[#525761] dark:text-[#A4ABB7] hover:bg-black/[0.09] dark:hover:bg-white/[0.12] transition"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4.5 w-4.5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
-          {/* 1. microG */}
-          <div className="rounded-2xl border border-black/[0.07] dark:border-white/[0.07] bg-[#F8F9FA] dark:bg-[#282A2E] p-4 space-y-3">
-            <div className="flex items-start gap-3">
-              <button
-                type="button"
-                onClick={() => onToggleStep('step-microg-install')}
-                aria-pressed={hasMicrog}
-                aria-label={hasMicrog ? 'Mark microG incomplete' : 'Mark microG installed'}
-                className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${
-                  hasMicrog
-                    ? 'border-[#1FB863] bg-[#1FB863] text-[#0B1610]'
-                    : 'border-[#CBD2DD] dark:border-white/25 hover:border-[#1FB863]'
-                }`}
-              >
-                {hasMicrog && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-              </button>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#1FB863] shrink-0" aria-hidden="true" />
-                  <h3 className="font-display text-sm font-semibold text-[#141618] dark:text-[#E8EAED]">
-                    1. microG Services (-hw)
-                  </h3>
+        <div className="flex-1 overflow-y-auto px-4 pb-4 space-y-3">
+          {/* Single clean grouped sheet instead of 3 nested boxes */}
+          <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06] rounded-[22px] bg-white dark:bg-[#26292F] shadow-[0_1px_2px_rgba(17,20,24,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] overflow-hidden">
+            {/* 1. microG */}
+            <div className="p-4 space-y-3">
+              <div className="flex items-start gap-3">
+                <button
+                  type="button"
+                  onClick={() => onToggleStep('step-microg-install')}
+                  aria-pressed={hasMicrog}
+                  aria-label={hasMicrog ? 'Mark microG incomplete' : 'Mark microG installed'}
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                    hasMicrog
+                      ? 'border-[#1FB863] bg-[#1FB863] text-[#07180E]'
+                      : 'border-[#CBD0D8] dark:border-white/25 hover:border-[#1FB863]'
+                  }`}
+                >
+                  {hasMicrog && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                </button>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-[#1FB863] shrink-0" aria-hidden="true" />
+                    <h3 className="font-display text-[14.5px] font-semibold text-[#141618] dark:text-[#F2F3F5]">
+                      microG Services (-hw)
+                    </h3>
+                  </div>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#646973] dark:text-[#98A0AD]">
+                    Open-source Google Play Services for Huawei. Low battery use, zero ads, and reliable push alerts.
+                  </p>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#5A606B] dark:text-[#9CA3AF]">
-                  Best open-source replacement for Google Play Services on Huawei. Low battery drain, zero ads, real push alerts.
-                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 pl-9">
+                <a
+                  href="https://github.com/microg/GmsCore/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-[#1FB863] hover:bg-[#19A357] px-3.5 text-[12px] font-semibold text-[#07180E] transition"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download microG</span>
+                </a>
+                <span className="text-[11.5px] text-[#737882] dark:text-[#8E95A2]">or Huawei AppGallery</span>
               </div>
             </div>
-            <div className="flex items-center gap-2 pl-9">
-              <a
-                href="https://github.com/microg/GmsCore/releases"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1FB863] hover:bg-[#19A357] px-3 text-xs font-semibold text-[#0B1610] transition-colors"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Download microG</span>
-              </a>
-              <span className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">or Huawei AppGallery</span>
+
+            {/* 2. Aurora Store */}
+            <div className="p-4 space-y-3">
+              <div className="flex items-start gap-3">
+                <button
+                  type="button"
+                  onClick={() => onToggleStep('step-aurora')}
+                  aria-pressed={hasAurora}
+                  aria-label={hasAurora ? 'Mark Aurora Store incomplete' : 'Mark Aurora Store installed'}
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                    hasAurora
+                      ? 'border-[#1FB863] bg-[#1FB863] text-[#07180E]'
+                      : 'border-[#CBD0D8] dark:border-white/25 hover:border-[#1FB863]'
+                  }`}
+                >
+                  {hasAurora && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                </button>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="shrink-0">
+                      <BrandAppIcon
+                        iconKey="aurora"
+                        monogram="AS"
+                        accentHex="#0F172A"
+                        name="Aurora Store"
+                        size="sm"
+                      />
+                    </span>
+                    <h3 className="font-display text-[14.5px] font-semibold text-[#141618] dark:text-[#F2F3F5]">
+                      Aurora Store
+                    </h3>
+                  </div>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#646973] dark:text-[#98A0AD]">
+                    Ad-free Play Store client. Install and update real YouTube, Instagram, TikTok, Snapchat, and Netflix APKs.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 pl-9">
+                <a
+                  href="https://auroraoss.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-[#1FB863] hover:bg-[#19A357] px-3.5 text-[12px] font-semibold text-[#07180E] transition"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download Aurora</span>
+                </a>
+                <span className="text-[11.5px] text-[#737882] dark:text-[#8E95A2]">Anonymous login works</span>
+              </div>
+            </div>
+
+            {/* 3. EMUI 12 Push Fix */}
+            <div className="p-4 space-y-3">
+              <div className="flex items-start gap-3">
+                <button
+                  type="button"
+                  onClick={() => onToggleStep('step-app-launch')}
+                  aria-pressed={hasEmuiFix}
+                  aria-label={hasEmuiFix ? 'Mark EMUI fix incomplete' : 'Mark EMUI fix done'}
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                    hasEmuiFix
+                      ? 'border-[#1FB863] bg-[#1FB863] text-[#07180E]'
+                      : 'border-[#CBD0D8] dark:border-white/25 hover:border-[#1FB863]'
+                  }`}
+                >
+                  {hasEmuiFix && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                </button>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <Bell className="h-4 w-4 text-[#1FB863] shrink-0" aria-hidden="true" />
+                    <h3 className="font-display text-[14.5px] font-semibold text-[#141618] dark:text-[#F2F3F5]">
+                      Fix EMUI 12 notifications
+                    </h3>
+                  </div>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#646973] dark:text-[#98A0AD]">
+                    Set App Launch to Manual (all 3 on) and disable Battery Optimization for microG, Instagram, TikTok, and WhatsApp.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 pl-9">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onDismiss();
+                    onOpenAlerts();
+                  }}
+                  className="inline-flex h-8.5 items-center gap-1 rounded-full bg-[#F2F3F5] dark:bg-[#32363E] hover:bg-[#E5E7EB] dark:hover:bg-[#3C414A] px-3.5 text-[12px] font-medium text-[#141618] dark:text-[#ECEEF1] transition"
+                >
+                  <span>Open Alerts guide</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* 2. Aurora Store */}
-          <div className="rounded-2xl border border-black/[0.07] dark:border-white/[0.07] bg-[#F8F9FA] dark:bg-[#282A2E] p-4 space-y-3">
-            <div className="flex items-start gap-3">
-              <button
-                type="button"
-                onClick={() => onToggleStep('step-aurora')}
-                aria-pressed={hasAurora}
-                aria-label={hasAurora ? 'Mark Aurora Store incomplete' : 'Mark Aurora Store installed'}
-                className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${
-                  hasAurora
-                    ? 'border-[#1FB863] bg-[#1FB863] text-[#0B1610]'
-                    : 'border-[#CBD2DD] dark:border-white/25 hover:border-[#1FB863]'
-                }`}
-              >
-                {hasAurora && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-              </button>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <span className="shrink-0">
-                    <BrandAppIcon
-                      iconKey="aurora"
-                      monogram="AS"
-                      accentHex="#0F172A"
-                      name="Aurora Store"
-                      size="sm"
-                    />
-                  </span>
-                  <h3 className="font-display text-sm font-semibold text-[#141618] dark:text-[#E8EAED]">
-                    2. Aurora Store
-                  </h3>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#5A606B] dark:text-[#9CA3AF]">
-                  Ad-free Play Store client. Install and update real YouTube, Instagram, TikTok, Snapchat, and Netflix APKs directly.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 pl-9">
-              <a
-                href="https://auroraoss.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1FB863] hover:bg-[#19A357] px-3 text-xs font-semibold text-[#0B1610] transition-colors"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Download Aurora</span>
-              </a>
-              <span className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">Anonymous login works</span>
-            </div>
-          </div>
-
-          {/* 3. EMUI 12 Push Fix */}
-          <div className="rounded-2xl border border-black/[0.07] dark:border-white/[0.07] bg-[#F8F9FA] dark:bg-[#282A2E] p-4 space-y-3">
-            <div className="flex items-start gap-3">
-              <button
-                type="button"
-                onClick={() => onToggleStep('step-app-launch')}
-                aria-pressed={hasEmuiFix}
-                aria-label={hasEmuiFix ? 'Mark EMUI fix incomplete' : 'Mark EMUI fix done'}
-                className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${
-                  hasEmuiFix
-                    ? 'border-[#1FB863] bg-[#1FB863] text-[#0B1610]'
-                    : 'border-[#CBD2DD] dark:border-white/25 hover:border-[#1FB863]'
-                }`}
-              >
-                {hasEmuiFix && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-              </button>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-[#1FB863] shrink-0" aria-hidden="true" />
-                  <h3 className="font-display text-sm font-semibold text-[#141618] dark:text-[#E8EAED]">
-                    3. Fix EMUI 12 notifications
-                  </h3>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#5A606B] dark:text-[#9CA3AF]">
-                  Set App Launch to Manual (all 3 ON) and turn off Battery Optimization for microG, Instagram, TikTok, and WhatsApp.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 pl-9">
-              <button
-                type="button"
-                onClick={() => {
-                  onDismiss();
-                  onOpenAlerts();
-                }}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-black/[0.1] dark:border-white/[0.12] px-3 text-xs font-medium text-[#141618] dark:text-[#E8EAED] hover:border-[#1FB863]"
-              >
-                <span>Open Alerts guide</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Optional bonus */}
-          <div className="flex items-center justify-between gap-3 rounded-xl bg-[#F4F5F6] dark:bg-[#26282C] px-3.5 py-2.5 text-xs">
-            <span className="text-[#5A606B] dark:text-[#9CA3AF]">
-              Optional: <strong className="text-[#141618] dark:text-[#E8EAED]">NewPipe</strong> for ultra-fast ad-free YouTube (no Google login)
+          {/* Optional bonus row */}
+          <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/80 dark:bg-[#26292F]/80 px-4 py-3 text-[12px]">
+            <span className="text-[#646973] dark:text-[#98A0AD]">
+              Optional: <strong className="text-[#141618] dark:text-[#F2F3F5]">NewPipe</strong> — ad-free YouTube
             </span>
             <a
               href="https://newpipe.net/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 font-medium text-[#1FB863] hover:underline shrink-0"
+              className="inline-flex items-center gap-0.5 font-semibold text-[#15803D] dark:text-[#34D37B] hover:underline shrink-0"
             >
               <span>APK</span>
               <ArrowUpRight className="h-3 w-3" />
@@ -223,21 +231,21 @@ export const CoreSetupModal: React.FC<CoreSetupModalProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-black/[0.06] dark:border-white/[0.06] px-5 py-3.5">
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-t border-black/[0.05] dark:border-white/[0.05] pb-safe">
           <button
             type="button"
             onClick={() => {
               onDismiss();
               onOpenStore();
             }}
-            className="text-xs font-medium text-[#1FB863] hover:underline"
+            className="text-[12.5px] font-semibold text-[#15803D] dark:text-[#34D37B] hover:underline"
           >
-            Full checklist in Store
+            Full checklist
           </button>
           <button
             type="button"
             onClick={onDismiss}
-            className="h-10 rounded-xl bg-[#1FB863] hover:bg-[#19A357] px-5 text-sm font-semibold text-[#0B1610] transition-colors"
+            className="h-10 rounded-full bg-[#1FB863] hover:bg-[#19A357] px-5 text-[13.5px] font-semibold text-[#07180E] active:scale-[0.97] transition"
           >
             {status.complete ? 'All set' : 'Remind me later'}
           </button>

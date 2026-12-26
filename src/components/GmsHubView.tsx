@@ -78,15 +78,15 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
       : OFFICIAL_SOURCES.filter((s) => s.category === sourceFilter);
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-9">
       {/* Searchable App Store Catalog */}
       <section className="space-y-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-[#141618] dark:text-[#E8EAED]">
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1">
+            <h1 className="font-display text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#141618] dark:text-[#F2F3F5]">
               App Store
             </h1>
-            <p className="mt-0.5 text-sm text-[#5A606B] dark:text-[#9CA3AF]">
+            <p className="text-[13.5px] sm:text-sm text-[#646973] dark:text-[#8E95A2]">
               Add apps straight to your home screen, or grab the official APK with zero ads.
             </p>
           </div>
@@ -94,33 +94,32 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
             <label htmlFor="store-search" className="sr-only">
               Search store apps
             </label>
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#737882] dark:text-[#8E95A2]"
+            />
             <input
               id="store-search"
               type="search"
               value={storeQuery}
               onChange={(e) => setStoreQuery(e.target.value)}
               placeholder="Search TikTok, Netflix..."
-              className="h-10 w-full rounded-full bg-[#E8EAED] dark:bg-[#2A2C30] pl-4 pr-10 text-sm text-[#141618] dark:text-[#E8EAED] placeholder:text-[#6B7280] dark:placeholder:text-[#8B929E] focus:outline-none focus:ring-2 focus:ring-[#1FB863]/50"
+              className="h-10.5 w-full rounded-full bg-white dark:bg-[#24262B] pl-10 pr-9 text-sm text-[#141618] dark:text-[#F2F3F5] placeholder:text-[#737882] dark:placeholder:text-[#8E95A2] shadow-[0_1px_2px_rgba(17,20,24,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus:outline-none focus:ring-2 focus:ring-[#1FB863]/45"
             />
-            {storeQuery ? (
+            {storeQuery && (
               <button
                 type="button"
                 onClick={() => setStoreQuery('')}
                 aria-label="Clear store search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-[#6B7280] dark:text-[#9CA3AF]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-[#646973] dark:text-[#8E95A2] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
               >
                 <X className="h-4 w-4" />
               </button>
-            ) : (
-              <Search
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280] dark:text-[#8B929E]"
-              />
             )}
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
           {CATALOG_CATEGORIES.map((cat) => {
             const active = storeCat === cat.id;
             return (
@@ -129,10 +128,10 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
                 type="button"
                 onClick={() => setStoreCat(cat.id)}
                 aria-pressed={active}
-                className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`h-9 rounded-full px-4 text-[13px] font-medium whitespace-nowrap shrink-0 transition active:scale-[0.96] ${
                   active
-                    ? 'bg-[#1FB863] text-[#0B1610]'
-                    : 'text-[#5A606B] dark:text-[#9CA3AF] hover:bg-black/[0.06] dark:hover:bg-white/[0.06]'
+                    ? 'bg-[#141618] text-white dark:bg-[#F2F3F5] dark:text-[#141618] shadow-[0_2px_6px_rgba(0,0,0,0.12)]'
+                    : 'bg-white/85 dark:bg-[#24262B] text-[#525761] dark:text-[#A4ABB7] hover:bg-white dark:hover:bg-[#2C2F35] hover:text-[#141618] dark:hover:text-[#F2F3F5]'
                 }`}
               >
                 {cat.label}
@@ -142,13 +141,13 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
         </div>
 
         {visibleCatalog.length === 0 ? (
-          <div className="rounded-2xl bg-[#E8EAED]/60 dark:bg-[#26282C] px-6 py-10 text-center text-sm text-[#5A606B] dark:text-[#9CA3AF]">
+          <div className="rounded-3xl bg-white dark:bg-[#24262B] px-6 py-10 text-center text-sm text-[#646973] dark:text-[#8E95A2]">
             No apps found for &ldquo;{storeQuery}&rdquo;.
           </div>
         ) : (
           <div
             data-testid="store-grid"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
           >
             {visibleCatalog.map((entry) => {
               const existing = findInstalled(entry);
@@ -157,37 +156,39 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
               return (
                 <article
                   key={entry.id}
-                  className="flex flex-col justify-between rounded-2xl border border-black/[0.06] dark:border-white/[0.06] bg-white dark:bg-[#282A2E] p-4 gap-3.5"
+                  className="flex flex-col justify-between rounded-[22px] bg-white dark:bg-[#24262B] p-4.5 gap-3.5 shadow-[0_1px_2px_rgba(17,20,24,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
                 >
-                  <div className="flex items-start gap-3.5">
-                    <span className="shrink-0">
-                      <BrandAppIcon
-                        iconKey={entry.iconKey}
-                        monogram={entry.name.slice(0, 2).toUpperCase()}
-                        accentHex={entry.accentHex}
-                        name={entry.name}
-                        size="sm"
-                      />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h2 className="font-display text-[15px] font-semibold text-[#141618] dark:text-[#E8EAED] truncate">
-                        {entry.name}
-                      </h2>
-                      <p className="mt-0.5 text-xs text-[#5A606B] dark:text-[#9CA3AF] leading-relaxed">
-                        {entry.description}
-                      </p>
+                  <div className="space-y-2.5">
+                    <div className="flex items-start gap-3.5">
+                      <span className="shrink-0">
+                        <BrandAppIcon
+                          iconKey={entry.iconKey}
+                          monogram={entry.name.slice(0, 2).toUpperCase()}
+                          accentHex={entry.accentHex}
+                          name={entry.name}
+                          size="sm"
+                        />
+                      </span>
+                      <div className="min-w-0 flex-1 pt-0.5">
+                        <h2 className="font-display text-[15.5px] font-semibold text-[#141618] dark:text-[#F2F3F5] truncate leading-tight">
+                          {entry.name}
+                        </h2>
+                        <p className="mt-0.5 text-[12.5px] text-[#646973] dark:text-[#98A0AD] leading-snug">
+                          {entry.description}
+                        </p>
+                      </div>
                     </div>
+
+                    <p className="text-[12px] leading-relaxed text-[#6E7480] dark:text-[#8E95A2] pl-0.5">
+                      {entry.pushNote}
+                    </p>
                   </div>
 
-                  <p className="text-[11.5px] leading-relaxed text-[#6B7280] dark:text-[#9CA3AF] bg-[#F4F5F6] dark:bg-[#1F2023] rounded-xl px-3 py-2">
-                    {entry.pushNote}
-                  </p>
-
-                  <div className="flex items-center gap-2 pt-0.5">
+                  <div className="flex items-center gap-2 pt-1 border-t border-black/[0.05] dark:border-white/[0.05]">
                     {existing ? (
                       <>
-                        <span className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#1FB863]/15 px-3 text-xs font-medium text-[#15803D] dark:text-[#4ADE80]">
-                          <Check className="h-3.5 w-3.5" />
+                        <span className="inline-flex h-9 items-center gap-1 text-[12px] font-medium text-[#15803D] dark:text-[#4ADE80] pl-1 pr-2">
+                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                           <span>On home</span>
                         </span>
                         <a
@@ -195,7 +196,7 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
                           target={isIntent ? undefined : '_blank'}
                           rel={isIntent ? undefined : 'noopener noreferrer'}
                           onClick={() => onLaunchApp(existing)}
-                          className="inline-flex h-9 flex-1 items-center justify-center rounded-xl bg-[#1FB863] hover:bg-[#19A357] px-3 text-xs font-semibold text-[#0B1610] transition-colors"
+                          className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-[#1FB863] hover:bg-[#19A357] px-4 text-[12.5px] font-semibold text-[#07180E] active:scale-[0.97] transition"
                         >
                           Open
                         </a>
@@ -204,7 +205,7 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onAddFromCatalog(entry)}
-                        className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1FB863] hover:bg-[#19A357] px-3 text-xs font-semibold text-[#0B1610] transition-colors"
+                        className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#1FB863] hover:bg-[#19A357] px-4 text-[12.5px] font-semibold text-[#07180E] active:scale-[0.97] transition"
                       >
                         <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
                         <span>Add to home</span>
@@ -216,7 +217,7 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={entry.apkLabel}
-                      className="inline-flex h-9 items-center gap-1 rounded-xl border border-black/[0.1] dark:border-white/[0.1] px-3 text-xs font-medium text-[#141618] dark:text-[#E8EAED] hover:border-[#1FB863] transition-colors shrink-0"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F2F3F5] dark:bg-[#2F3239] hover:bg-[#E5E7EB] dark:hover:bg-[#383C44] px-3.5 text-[12.5px] font-medium text-[#141618] dark:text-[#ECEEF1] transition shrink-0"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>APK</span>
@@ -230,35 +231,35 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
       </section>
 
       {/* Huawei EMUI 12 Banner */}
-      <section className="relative overflow-hidden rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[#15181D] min-h-[190px] sm:min-h-[210px] flex items-end">
+      <section className="relative overflow-hidden rounded-3xl bg-[#15181D] min-h-[188px] sm:min-h-[208px] flex items-end shadow-[0_6px_24px_rgba(0,0,0,0.14)]">
         {!imgFailed && (
           <img
             src={BACKDROP_IMG}
             alt="Huawei phone on a desk"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="absolute inset-0 h-full w-full object-cover object-[70%_45%] opacity-80"
+            className="absolute inset-0 h-full w-full object-cover object-[70%_45%] opacity-75"
           />
         )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0D0F12]/95 via-[#0D0F12]/80 to-[#0D0F12]/30"
+          className="absolute inset-0 bg-gradient-to-r from-[#0E1014]/95 via-[#0E1014]/78 to-[#0E1014]/25"
         />
-        <div className="relative z-10 w-full p-6 sm:p-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="relative z-10 w-full p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl space-y-1.5">
             <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white">
-              Native Google apps without GBox ads
+              Real Google apps without GBox ads
             </h2>
-            <p className="text-sm text-[#D1D6DF] leading-relaxed">
-              Follow these steps on your Huawei Nova Y70 (EMUI 12) to install open-source microG and Aurora Store so real Android apps launch fast with working push alerts.
+            <p className="text-[13.5px] sm:text-sm text-[#D1D6DF] leading-relaxed">
+              Install open-source microG and Aurora Store once on your Nova Y70 so Android apps launch fast with working push alerts.
             </p>
           </div>
           <div className="shrink-0 sm:text-right">
-            <div className="font-mono text-2xl sm:text-3xl font-semibold text-white tabular-nums">
+            <div className="font-display text-2xl sm:text-3xl font-semibold text-white tabular-nums">
               {progress.completed}/{progress.total}
             </div>
             <div className="text-xs text-[#C5CBD6] tabular-nums">
-              {progress.percent}% done
+              {progress.percent}% complete
             </div>
           </div>
         </div>
@@ -266,12 +267,12 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
 
       {/* EMUI 12 Setup Checklist */}
       <section className="space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-display text-xl font-semibold text-[#141618] dark:text-[#E8EAED]">
+            <h2 className="font-display text-xl font-semibold text-[#141618] dark:text-[#F2F3F5]">
               EMUI 12 setup checklist
             </h2>
-            <p className="text-xs sm:text-sm text-[#5A606B] dark:text-[#9CA3AF]">
+            <p className="text-[13px] text-[#646973] dark:text-[#8E95A2]">
               Progress saves automatically on your device.
             </p>
           </div>
@@ -280,7 +281,7 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
             <div
               role="group"
               aria-label="Filter setup phase"
-              className="inline-flex rounded-lg bg-[#E8EAED] dark:bg-[#2A2C30] p-1"
+              className="inline-flex rounded-full bg-[#E5E7EB] dark:bg-[#24262B] p-1"
             >
               {(['all', 'Install', 'Notifications', 'Tuning'] as const).map((phase) => (
                 <button
@@ -288,10 +289,10 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
                   type="button"
                   onClick={() => setPhaseFilter(phase)}
                   aria-pressed={phaseFilter === phase}
-                  className={`h-8 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`h-8 rounded-full px-3 text-xs font-medium transition whitespace-nowrap ${
                     phaseFilter === phase
-                      ? 'bg-white dark:bg-[#1F2023] text-[#141618] dark:text-white shadow-sm'
-                      : 'text-[#5A606B] dark:text-[#9CA3AF]'
+                      ? 'bg-white dark:bg-[#353840] text-[#141618] dark:text-white shadow-sm'
+                      : 'text-[#525761] dark:text-[#8E95A2]'
                   }`}
                 >
                   {phase === 'all' ? 'All' : phase}
@@ -303,7 +304,7 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
               <button
                 type="button"
                 onClick={onResetSteps}
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] px-3 text-xs font-medium text-[#5A606B] dark:text-[#9CA3AF]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white dark:bg-[#24262B] px-3.5 text-xs font-medium text-[#646973] dark:text-[#8E95A2] hover:text-[#141618] dark:hover:text-white transition"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
@@ -313,7 +314,7 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
         </div>
 
         <div
-          className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8EAED] dark:bg-[#2A2C30]"
+          className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5E7EB] dark:bg-[#2A2D33]"
           role="progressbar"
           aria-valuenow={progress.percent}
           aria-valuemin={0}
@@ -321,61 +322,62 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
           aria-label="Setup checklist progress"
         >
           <div
-            className="h-full bg-[#1FB863] transition-all duration-300"
+            className="h-full rounded-full bg-[#1FB863] transition-all duration-300"
             style={{ width: `${progress.percent}%` }}
           />
         </div>
 
-        <ol className="divide-y divide-black/[0.06] dark:divide-white/[0.06] rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#282A2E]">
+        <ol className="divide-y divide-black/[0.05] dark:divide-white/[0.06] rounded-3xl bg-white dark:bg-[#24262B] shadow-[0_1px_2px_rgba(17,20,24,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] overflow-hidden">
           {filteredSteps.map((step) => {
             const done = completedStepIds.includes(step.id);
+            const readablePath = step.menuPath.replace(/>/g, '›');
             return (
-              <li key={step.id} className="p-4 sm:p-5">
+              <li key={step.id} className="px-4.5 py-4 sm:px-5 sm:py-4.5">
                 <div className="flex items-start gap-3.5">
                   <button
                     type="button"
                     onClick={() => onToggleStep(step.id)}
                     aria-pressed={done}
                     aria-label={`${done ? 'Mark incomplete' : 'Mark complete'}: ${step.title}`}
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FB863] ${
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FB863] ${
                       done
-                        ? 'border-[#1FB863] bg-[#1FB863] text-[#0B1610]'
-                        : 'border-[#CBD2DD] dark:border-white/25 bg-transparent hover:border-[#1FB863]'
+                        ? 'border-[#1FB863] bg-[#1FB863] text-[#07180E]'
+                        : 'border-[#CBD0D8] dark:border-white/25 bg-transparent hover:border-[#1FB863]'
                     }`}
                   >
-                    {done && <Check className="h-3.5 w-3.5" />}
+                    {done && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                   </button>
 
-                  <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3
                         className={`font-display text-[15px] font-semibold ${
                           done
-                            ? 'text-[#6B7280] dark:text-[#7E8796] line-through'
-                            : 'text-[#141618] dark:text-[#E8EAED]'
+                            ? 'text-[#737882] dark:text-[#787F8C] line-through'
+                            : 'text-[#141618] dark:text-[#F2F3F5]'
                         }`}
                       >
-                        {String(step.order).padStart(2, '0')}. {step.title}
+                        {step.title}
                       </h3>
-                      <span className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                      <span className="text-[11.5px] text-[#737882] dark:text-[#8E95A2]">
                         {step.phase}
                       </span>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[#5A606B] dark:text-[#9CA3AF]">
+                    <p className="text-[13px] leading-relaxed text-[#646973] dark:text-[#98A0AD]">
                       {step.summary}
                     </p>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <code className="font-mono text-xs text-[#141618] dark:text-[#D1D6DF] bg-[#F4F5F6] dark:bg-[#1F2023] rounded px-2 py-1">
-                        {step.menuPath}
-                      </code>
+                      <span className="text-[12px] text-[#525761] dark:text-[#C5CBD6]">
+                        {readablePath}
+                      </span>
                       {step.sourceUrl && step.sourceLabel && (
                         <a
                           href={step.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#1FB863] hover:underline whitespace-nowrap"
+                          className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-[#15803D] dark:text-[#34D37B] hover:underline whitespace-nowrap"
                         >
                           <span>{step.sourceLabel}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -393,41 +395,41 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
       {/* Comparison Matrix */}
       <section className="space-y-4">
         <div className="space-y-0.5">
-          <h2 className="font-display text-xl font-semibold text-[#141618] dark:text-[#E8EAED]">
-            How options compare on Nova Y70
+          <h2 className="font-display text-xl font-semibold text-[#141618] dark:text-[#F2F3F5]">
+            How options compare
           </h2>
-          <p className="text-xs sm:text-sm text-[#5A606B] dark:text-[#9CA3AF]">
-            Ads, battery usage, and push notification reliability side by side.
+          <p className="text-[13px] text-[#646973] dark:text-[#8E95A2]">
+            Ads, battery usage, and push notification reliability on Nova Y70.
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#282A2E]">
-          <table className="w-full min-w-[660px] text-left text-sm">
+        <div className="overflow-x-auto rounded-3xl bg-white dark:bg-[#24262B] shadow-[0_1px_2px_rgba(17,20,24,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+          <table className="w-full min-w-[640px] text-left text-[13.5px]">
             <thead>
-              <tr className="border-b border-black/[0.08] dark:border-white/[0.08] text-xs font-medium text-[#5A606B] dark:text-[#9CA3AF]">
-                <th className="px-4 py-3.5 w-[22%]">Feature</th>
-                <th className="px-4 py-3.5 text-[#1FB863] w-[20%]">NovaSpace</th>
-                <th className="px-4 py-3.5 text-[#141618] dark:text-[#E8EAED] w-[20%]">microG + Aurora</th>
-                <th className="px-4 py-3.5 w-[19%]">GBox</th>
-                <th className="px-4 py-3.5 w-[19%]">GSpace</th>
+              <tr className="border-b border-black/[0.06] dark:border-white/[0.06] text-xs font-medium text-[#646973] dark:text-[#8E95A2]">
+                <th className="px-5 py-4 w-[22%]">Feature</th>
+                <th className="px-4 py-4 text-[#15803D] dark:text-[#34D37B] w-[20%]">NovaSpace</th>
+                <th className="px-4 py-4 text-[#141618] dark:text-[#F2F3F5] w-[20%]">microG + Aurora</th>
+                <th className="px-4 py-4 w-[19%]">GBox</th>
+                <th className="px-4 py-4 w-[19%]">GSpace</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+            <tbody className="divide-y divide-black/[0.05] dark:divide-white/[0.05]">
               {COMPARISON_ROWS.map((row) => (
                 <tr key={row.criterion}>
-                  <td className="px-4 py-3.5 font-medium text-[#141618] dark:text-[#E8EAED]">
+                  <td className="px-5 py-3.5 font-medium text-[#141618] dark:text-[#F2F3F5]">
                     {row.criterion}
                   </td>
-                  <td className="px-4 py-3.5 text-[#141618] dark:text-[#E8EAED]">
+                  <td className="px-4 py-3.5 text-[#141618] dark:text-[#ECEEF1]">
                     {row.novaspace}
                   </td>
-                  <td className="px-4 py-3.5 text-[#141618] dark:text-[#E8EAED]">
+                  <td className="px-4 py-3.5 text-[#141618] dark:text-[#ECEEF1]">
                     {row.microgAurora}
                   </td>
-                  <td className="px-4 py-3.5 text-[#5A606B] dark:text-[#9CA3AF]">
+                  <td className="px-4 py-3.5 text-[#646973] dark:text-[#8E95A2]">
                     {row.gbox}
                   </td>
-                  <td className="px-4 py-3.5 text-[#5A606B] dark:text-[#9CA3AF]">
+                  <td className="px-4 py-3.5 text-[#646973] dark:text-[#8E95A2]">
                     {row.gspace}
                   </td>
                 </tr>
@@ -439,27 +441,27 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
 
       {/* Official Safe Sources Directory */}
       <section className="space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-display text-xl font-semibold text-[#141618] dark:text-[#E8EAED]">
+            <h2 className="font-display text-xl font-semibold text-[#141618] dark:text-[#F2F3F5]">
               Official download sources
             </h2>
-            <p className="text-xs sm:text-sm text-[#5A606B] dark:text-[#9CA3AF]">
-              Only download APKs directly from official maintainers.
+            <p className="text-[13px] text-[#646973] dark:text-[#8E95A2]">
+              Always grab APKs straight from their original developers.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
             {(['all', 'Core GMS', 'App Store', 'Open Client', 'Virtual Space'] as const).map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSourceFilter(cat)}
                 aria-pressed={sourceFilter === cat}
-                className={`h-8 rounded-full px-3 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`h-8.5 rounded-full px-3.5 text-[12.5px] font-medium whitespace-nowrap shrink-0 transition ${
                   sourceFilter === cat
-                    ? 'bg-[#141618] text-white dark:bg-[#E8EAED] dark:text-[#141618]'
-                    : 'text-[#5A606B] dark:text-[#9CA3AF] hover:bg-black/[0.05] dark:hover:bg-white/[0.06]'
+                    ? 'bg-[#141618] text-white dark:bg-[#F2F3F5] dark:text-[#141618]'
+                    : 'bg-white/85 dark:bg-[#24262B] text-[#525761] dark:text-[#A4ABB7] hover:bg-white dark:hover:bg-[#2C2F35]'
                 }`}
               >
                 {cat === 'all' ? 'All' : cat}
@@ -468,19 +470,19 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredSources.map((src) => (
             <article
               key={src.id}
-              className="flex flex-col justify-between rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#282A2E] p-5"
+              className="flex flex-col justify-between rounded-[22px] bg-white dark:bg-[#24262B] p-5 shadow-[0_1px_2px_rgba(17,20,24,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
             >
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-base font-semibold text-[#141618] dark:text-[#E8EAED]">
+                    <h3 className="font-display text-[15.5px] font-semibold text-[#141618] dark:text-[#F2F3F5]">
                       {src.name}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                    <p className="mt-0.5 text-[12px] text-[#737882] dark:text-[#8E95A2]">
                       {src.category} · {src.license} · {src.adPolicy}
                     </p>
                   </div>
@@ -489,18 +491,18 @@ export const GmsHubView: React.FC<GmsHubViewProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${src.name} official site`}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] text-[#141618] dark:text-white hover:border-[#1FB863] hover:text-[#1FB863] transition-colors"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2F3F5] dark:bg-[#2F3239] text-[#141618] dark:text-[#ECEEF1] hover:bg-[#1FB863] hover:text-[#07180E] transition-colors"
                   >
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
-                <p className="text-sm leading-relaxed text-[#5A606B] dark:text-[#9CA3AF]">
+                <p className="text-[13.5px] leading-relaxed text-[#646973] dark:text-[#98A0AD]">
                   {src.summary}
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.06] text-xs text-[#6B7280] dark:text-[#9CA3AF] flex flex-wrap items-center justify-between gap-2">
+              <div className="mt-4 pt-3 border-t border-black/[0.05] dark:border-white/[0.05] text-[12px] text-[#737882] dark:text-[#8E95A2] flex flex-wrap items-center justify-between gap-2">
                 <span>Best for: {src.recommendedFor}</span>
-                <span className="font-medium text-[#141618] dark:text-[#E8EAED]">{src.novaStatus}</span>
+                <span className="font-medium text-[#141618] dark:text-[#ECEEF1]">{src.novaStatus}</span>
               </div>
             </article>
           ))}
